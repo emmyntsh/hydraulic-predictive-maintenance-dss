@@ -197,7 +197,7 @@ st.markdown(
         background-color: {T['bg']} !important;
     }}
     .block-container {{
-        padding-top: 1.4rem !important;
+        padding-top: 4.2rem !important;
         padding-bottom: 2rem !important;
         max-width: 1380px !important;
     }}
