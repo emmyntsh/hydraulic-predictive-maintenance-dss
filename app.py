@@ -48,10 +48,10 @@ UCI_FEATURES_PATH = os.path.join(DATA_ROOT, "features_uci.csv")
 RULES_KB_PATH = os.path.join(DATA_ROOT, "rules_kb.json")
 
 COMPONENTS = {
-    "pump": "Pam (Pump)",
-    "cooler": "Penyejuk (Cooler)",
-    "valve": "Injap (Valve)",
-    "accumulator": "Akumulator (Accumulator)",
+    "pump": "Pam",
+    "cooler": "Penyejuk",
+    "valve": "Injap",
+    "accumulator": "Akumulator",
 }
 
 
@@ -92,7 +92,7 @@ def is_component_ready(component_key: str) -> bool:
 
 
 def detect_native_dark_mode() -> bool:
-    """Mengesan tema asli Streamlit (Light/Dark) secara selamat tanpa override CSS."""
+    """Mengesan tema asli Streamlit (Light/Dark) secara selamat."""
     try:
         theme = getattr(st.context, "theme", None)
         if theme is not None:
@@ -113,12 +113,12 @@ def get_severity_level(component_name: str, original_label: Any) -> tuple[str, s
     if lbl == normal_map.get(comp):
         return "Normal / Optimum", "success"
     if lbl == critical_map.get(comp):
-        return "Kritikal / Perlu Pemeriksaan Segera", "error"
+        return "Kritikal / Pemeriksaan Segera", "error"
     return "Amaran / Kemerosotan Awal", "warning"
 
 
 # ---------------------------------------------------------------------------
-# Gaya Ringkas & Bersih (Mengikut Tema Asli Streamlit Light/Dark)
+# Gaya Kad Melengkung Halus (Selaras Tema Asli Streamlit Light/Dark)
 # ---------------------------------------------------------------------------
 is_dark = detect_native_dark_mode()
 
@@ -134,41 +134,59 @@ st.markdown(
     """
     <style>
     .block-container {
-        padding-top: 2.5rem;
+        padding-top: 2.6rem;
         padding-bottom: 2.5rem;
         max-width: 1320px;
+    }
+    /* Kad asli Streamlit dengan bucu melengkung halus dan garisan nipis semula jadi */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 12px !important;
+        border-width: 1px !important;
+        padding: 4px 6px !important;
     }
     .app-title {
         font-size: 1.55rem;
         font-weight: 700;
-        letter-spacing: -0.01em;
-        margin-bottom: 0.2rem;
+        letter-spacing: -0.015em;
+        margin-bottom: 0.15rem;
         line-height: 1.3;
     }
     .app-subtitle {
-        font-size: 0.96rem;
-        opacity: 0.78;
-        margin-bottom: 0.4rem;
+        font-size: 0.94rem;
+        opacity: 0.72;
+        margin-bottom: 1.0rem;
     }
-    .section-kicker {
-        font-size: 0.82rem;
+    .card-title {
+        font-size: 0.98rem;
         font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--primary-color, #0F4C81);
-        margin-bottom: 0.35rem;
+        margin-bottom: 0.15rem;
     }
-    .kb-meta {
-        font-size: 0.92rem;
-        line-height: 1.6;
-        margin-bottom: 0.5rem;
+    .card-subtitle {
+        font-size: 0.88rem;
+        opacity: 0.72;
+        margin-bottom: 0.75rem;
+        line-height: 1.45;
+    }
+    .kpi-label {
+        font-size: 0.84rem;
+        opacity: 0.72;
+        margin-bottom: 0.25rem;
+    }
+    .kpi-value {
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 0.2rem;
+    }
+    .kpi-meta {
+        font-size: 0.84rem;
+        opacity: 0.72;
     }
     .disclaimer-note {
-        font-size: 0.88rem;
-        opacity: 0.82;
+        font-size: 0.86rem;
+        opacity: 0.78;
         padding-top: 0.75rem;
-        border-top: 1px solid rgba(128, 128, 128, 0.25);
-        margin-top: 1.25rem;
+        margin-top: 0.75rem;
     }
     </style>
     """,
@@ -177,7 +195,7 @@ st.markdown(
 
 
 def style_matplotlib_axes(fig, ax):
-    """Latar telus supaya graf SHAP menyatu dengan tema asli Light atau Dark Streamlit."""
+    """Latar telus supaya graf SHAP menyatu dengan kad asli Light/Dark Streamlit."""
     fig.patch.set_alpha(0.0)
     ax.patch.set_alpha(0.0)
     ax.tick_params(colors=PLOT_COLORS["text"], labelsize=8.8)
@@ -199,86 +217,90 @@ if "last_error" not in st.session_state:
     st.session_state["last_error"] = None
 
 # ---------------------------------------------------------------------------
-# Kepala Halaman (Bersih, Rata, Tanpa Gradient atau Hiasan Berlebihan)
+# Kepala Halaman
 # ---------------------------------------------------------------------------
 st.markdown(
-    '<div class="app-title">Sistem Sokongan Keputusan Penyelenggaraan Ramalan Sistem Hidraulik</div>'
-    '<div class="app-subtitle">Diagnosis keadaan komponen hidraulik menggunakan pembelajaran mesin, '
-    'penerangan SHAP, dan pangkalan pengetahuan teknikal. '
-    '(Tukar tema Light/Dark melalui menu Settings di penjuru kanan atas.)</div>',
+    '<div class="app-title">Sistem Sokongan Keputusan Penyelenggaraan Hidraulik</div>'
+    '<div class="app-subtitle">Diagnosis keadaan komponen berasaskan pembelajaran mesin, penerangan SHAP, '
+    'dan pangkalan pengetahuan teknikal. (Tukar tema Light/Dark melalui menu Settings di penjuru kanan atas.)</div>',
     unsafe_allow_html=True,
 )
-st.divider()
-
-# Senarai komponen ringkas supaya teks penuh sentiasa kelihatan dalam dropdown
-component_options = {}
-for key, label in COMPONENTS.items():
-    component_options[label] = key
 
 # ===========================================================================
-# BARIS 1: ZON A (INPUT DATA) & ZON B (HASIL DIAGNOSIS)
+# ZON A: BAR KAWALAN INPUT (ATAS, PADAT, MELINTANG)
 # ===========================================================================
-col_a, col_b = st.columns([1.0, 1.55], gap="large")
+uci_df = get_cached_uci_features(UCI_FEATURES_PATH)
+label_to_key = {label: key for key, label in COMPONENTS.items()}
 
-with col_a:
-    st.markdown('<div class="section-kicker">Zon A: Input Data</div>', unsafe_allow_html=True)
-
-    selected_display = st.selectbox(
-        "Komponen sasaran",
-        options=list(component_options.keys()),
-        index=0,
+with st.container(border=True):
+    st.markdown(
+        '<div class="card-title">Zon A: Input Data &amp; Pilihan Komponen</div>'
+        '<div class="card-subtitle">Pilih komponen sasaran serta rekod kitaran UCI atau muat naik fail CSV 102 ciri statistik.</div>',
+        unsafe_allow_html=True,
     )
-    selected_comp = component_options[selected_display]
-    comp_ready = is_component_ready(selected_comp)
 
-    if not comp_ready:
-        st.info(
-            f"Model bagi komponen {COMPONENTS[selected_comp]} belum tersedia. "
-            "Sila pilih komponen lain yang telah dilatih."
+    c1, c2, c3, c4 = st.columns([1.25, 1.1, 1.25, 0.9], gap="medium", vertical_alignment="bottom")
+
+    with c1:
+        selected_label = st.segmented_control(
+            "Komponen sasaran",
+            options=list(label_to_key.keys()),
+            default="Pam",
         )
+        if not selected_label:
+            selected_label = "Pam"
+        selected_comp = label_to_key[selected_label]
+        comp_ready = is_component_ready(selected_comp)
 
-    input_mode = st.radio(
-        "Sumber input",
-        options=["Rekod UCI", "Muat Naik CSV"],
-        horizontal=True,
-    )
+    with c2:
+        input_mode = st.segmented_control(
+            "Sumber input",
+            options=["Rekod UCI", "Muat Naik CSV"],
+            default="Rekod UCI",
+        )
+        if not input_mode:
+            input_mode = "Rekod UCI"
 
-    uci_df = get_cached_uci_features(UCI_FEATURES_PATH)
     selected_cycle_id = None
     uploaded_file = None
 
-    if input_mode == "Rekod UCI":
-        if uci_df is None:
-            st.warning("Fail data/features_uci.csv tidak ditemui dalam repositori.")
+    with c3:
+        if input_mode == "Rekod UCI":
+            if uci_df is not None:
+                selected_cycle_id = st.selectbox(
+                    "Indeks kitaran UCI (cycle_id)",
+                    options=uci_df["cycle_id"].tolist(),
+                    index=0,
+                )
+            else:
+                st.warning("Fail features_uci.csv tidak ditemui.")
         else:
-            cycle_ids = uci_df["cycle_id"].tolist()
-            selected_cycle_id = st.selectbox(
-                "Indeks kitaran UCI (cycle_id)",
-                options=cycle_ids,
-                index=0,
-            )
-    else:
-        if uci_df is not None and len(uci_df) > 0:
-            template_csv = uci_df.iloc[[0]].to_csv(index=False).encode("utf-8")
-            st.download_button(
-                label="Muat turun contoh templat CSV (102 ciri)",
-                data=template_csv,
-                file_name="contoh_kitaran_hidraulik_102ciri.csv",
-                mime="text/csv",
-                use_container_width=True,
-            )
-        uploaded_file = st.file_uploader(
-            "Muat naik fail CSV (1 rekod kitaran, 102 ciri statistik)",
-            type=["csv"],
-            help="Fail CSV berpengekodan UTF-8 dengan tepat 1 baris rekod dan 102 ciri wajib (cycle_id pilihan).",
+            if uci_df is not None and len(uci_df) > 0:
+                template_csv = uci_df.iloc[[0]].to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    label="Muat turun templat CSV (102 ciri)",
+                    data=template_csv,
+                    file_name="contoh_kitaran_hidraulik_102ciri.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                )
+
+    with c4:
+        run_btn = st.button(
+            "Jalankan Diagnosis",
+            type="primary",
+            use_container_width=True,
+            disabled=not comp_ready,
         )
 
-    run_btn = st.button(
-        "Jalankan Diagnosis",
-        type="primary",
-        use_container_width=True,
-        disabled=not comp_ready,
-    )
+    if input_mode == "Muat Naik CSV":
+        uploaded_file = st.file_uploader(
+            "Muat naik fail CSV (1 rekod kitaran, 102 ciri statistik, pengekodan UTF-8)",
+            type=["csv"],
+        )
+
+    if not comp_ready:
+        st.info(f"Model bagi komponen {COMPONENTS[selected_comp]} belum tersedia.")
 
     if run_btn and comp_ready:
         st.session_state["last_error"] = None
@@ -358,196 +380,208 @@ with col_a:
     if st.session_state["last_error"]:
         st.error(st.session_state["last_error"])
 
-with col_b:
-    st.markdown('<div class="section-kicker">Zon B: Hasil Diagnosis</div>', unsafe_allow_html=True)
-    state = st.session_state["diagnosis_state"]
-
-    if state is None:
-        st.info(
-            "Belum ada diagnosis dijalankan. Pilih komponen sasaran dan rekod kitaran "
-            "(atau muat naik fail CSV 102 ciri) di Zon A, kemudian tekan **Jalankan Diagnosis**."
-        )
-    else:
-        diag = state["diagnosis"]
-        sev_label, sev_kind = get_severity_level(diag["component_name"], diag["original_label"])
-        prob_txt = (
-            f"{diag['max_probability'] * 100:.2f}%"
-            if diag["max_probability"] is not None
-            else "N/A"
-        )
-
-        # Status keterukan menggunakan komponen asli Streamlit (selaras Light & Dark)
-        status_msg = f"**Tahap Keadaan: {sev_label}** ({diag['condition_description_ms']})"
-        if sev_kind == "success":
-            st.success(status_msg)
-        elif sev_kind == "error":
-            st.error(status_msg)
-        else:
-            st.warning(status_msg)
-
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Komponen", diag["component_display_ms"], state["record_label"])
-        m2.metric("Label Diramalkan", f"Label {diag['original_label']}", diag["selected_algorithm"])
-        m3.metric("Keyakinan Ramalan", prob_txt, f"Inferens: {diag['inference_time_s'] * 1000:.2f} ms")
-
-        if diag["probabilities"]:
-            prob_df = pd.DataFrame(
-                [
-                    {"Kelas Keadaan": k, "Kebarangkalian (%)": round(v * 100, 2)}
-                    for k, v in diag["probabilities"].items()
-                ]
-            )
-            st.dataframe(
-                prob_df,
-                use_container_width=True,
-                hide_index=True,
-                column_config={
-                    "Kebarangkalian (%)": st.column_config.ProgressColumn(
-                        "Kebarangkalian (%)",
-                        format="%.2f%%",
-                        min_value=0,
-                        max_value=100,
-                    )
-                },
-            )
-
-        if state.get("sensor_snapshot") is not None and not state["sensor_snapshot"].empty:
-            with st.expander("Ringkasan bacaan purata sensor utama bagi kitaran ini"):
-                st.dataframe(state["sensor_snapshot"], use_container_width=True, hide_index=True)
-
-st.divider()
-
 # ===========================================================================
-# BARIS 2: ZON C (SHAP SETEMPAT) & ZON D (SHAP GLOBAL)
+# ZON B: HASIL DIAGNOSIS (4 KAD KPI MELENGKUNG + TABURAN KEBARANGKALIAN)
 # ===========================================================================
-col_c, col_d = st.columns(2, gap="large")
-
-with col_c:
-    st.markdown(
-        '<div class="section-kicker">Zon C: Penerangan SHAP Setempat (Rekod Ini Sahaja)</div>',
-        unsafe_allow_html=True,
-    )
-    state = st.session_state["diagnosis_state"]
-
-    if state is None:
-        st.write(
-            "Selepas diagnosis dijalankan, bahagian ini menerangkan sebab model memilih "
-            "kelas keadaan bagi rekod kitaran semasa sahaja."
-        )
-    elif state["local_shap_error"] or state["local_shap"] is None:
-        st.warning(
-            f"Amaran: {state['local_shap_error']} "
-            "(Hasil diagnosis di Zon B tetap dikekalkan.)"
-        )
-    else:
-        lshap = state["local_shap"]
-        diag = state["diagnosis"]
-        top_df = lshap["top_contributions"].iloc[::-1].copy()
-        y_labels = [format_chart_label(c) for c in top_df["Ciri"]]
-
-        st.markdown(
-            f"**Mengapa model meramalkan {diag['condition_description_ms']} bagi rekod ini?**"
-        )
-        local_summary_txt = build_local_shap_summary_ms(
-            lshap["top_contributions"],
-            diag["condition_description_ms"],
-        )
-        st.write(local_summary_txt)
-
-        fig, ax = plt.subplots(figsize=(6.6, 3.8))
-        style_matplotlib_axes(fig, ax)
-        colors = [PLOT_COLORS["pos"] if v >= 0 else PLOT_COLORS["neg"] for v in top_df["Nilai_SHAP"]]
-        ax.barh(y_labels, top_df["Nilai_SHAP"], color=colors, height=0.66)
-        ax.axvline(0, color=PLOT_COLORS["text"], linewidth=0.9, alpha=0.7)
-        ax.set_xlabel(f"Sumbangan SHAP (Skala: {lshap['output_scale']})", fontsize=8.6)
-        plt.tight_layout()
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-
-        st.caption(
-            f"Bar merah mendorong skor ke arah kelas diramalkan; bar biru menolaknya. "
-            f"Penerang: {lshap['explainer_type']} | Masa penjanaan SHAP: {lshap['shap_time_s'] * 1000:.2f} ms."
-        )
-
-with col_d:
-    st.markdown(
-        '<div class="section-kicker">Zon D: Penerangan SHAP Global (Keseluruhan Model)</div>',
-        unsafe_allow_html=True,
-    )
-    state = st.session_state["diagnosis_state"]
-
-    if state is None:
-        st.write(
-            "Selepas diagnosis dijalankan, bahagian ini memaparkan sensor yang paling kerap "
-            "menjadi rujukan utama model merentas semua kitaran latihan."
-        )
-    elif state["global_shap_error"] or state["global_shap"] is None:
-        st.warning(state["global_shap_error"] or "Ringkasan SHAP global tidak tersedia.")
-    else:
-        gshap = state["global_shap"]
-        diag = state["diagnosis"]
-        g_df = gshap["summary_df"].head(10).iloc[::-1].copy()
-        y_labels_g = [format_chart_label(c) for c in g_df["feature"]]
-
-        st.markdown(
-            f"**Sensor manakah yang paling mempengaruhi model {diag['component_display_ms']} secara keseluruhan?**"
-        )
-        global_summary_txt = build_global_shap_summary_ms(
-            gshap["summary_df"],
-            diag["component_display_ms"],
-        )
-        st.write(global_summary_txt)
-
-        fig, ax = plt.subplots(figsize=(6.6, 3.8))
-        style_matplotlib_axes(fig, ax)
-        ax.barh(y_labels_g, g_df["mean_abs_shap_overall"], color=PLOT_COLORS["global"], height=0.66)
-        ax.set_xlabel("Purata Pengaruh Mutlak SHAP (mean |SHAP|)", fontsize=8.6)
-        plt.tight_layout()
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-
-        st.caption(
-            f"Dijana daripada {gshap.get('sample_size', 'N/A')} sampel set latihan "
-            f"({gshap.get('selected_algorithm', '')}). Nilai SHAP menerangkan sumbangan ciri kepada model, "
-            "bukan bukti punca kerosakan fizikal."
-        )
-
-st.divider()
-
-# ===========================================================================
-# BARIS 3: ZON E (CADANGAN TINDAKAN — PANGKALAN PENGETAHUAN rules_kb.json)
-# ===========================================================================
-st.markdown(
-    '<div class="section-kicker">Zon E: Cadangan Tindakan Penyelenggaraan (Pangkalan Pengetahuan)</div>',
-    unsafe_allow_html=True,
-)
 state = st.session_state["diagnosis_state"]
 
 if state is None:
-    st.write(
-        "Cadangan pemeriksaan awal, rujukan teknikal rasmi, dan batasan penggunaan daripada "
-        "`rules_kb.json` akan dipaparkan di sini selepas diagnosis dijalankan."
-    )
+    with st.container(border=True):
+        st.markdown(
+            '<div class="card-title">Zon B: Hasil Diagnosis</div>'
+            '<div class="card-subtitle">Belum ada diagnosis dijalankan. Pilih komponen dan sumber input di Zon A, kemudian tekan <b>Jalankan Diagnosis</b>.</div>',
+            unsafe_allow_html=True,
+        )
 else:
-    kb_res = state["kb_result"]
-    status = kb_res["status"]
+    diag = state["diagnosis"]
+    sev_label, sev_kind = get_severity_level(diag["component_name"], diag["original_label"])
+    prob_txt = f"{diag['max_probability'] * 100:.2f}%" if diag["max_probability"] is not None else "N/A"
+    inf_ms = f"{diag['inference_time_s'] * 1000:.2f} ms"
 
-    if status == "DITEMUI" and kb_res["rule"] is not None:
-        rule = kb_res["rule"]
-        e_left, e_right = st.columns([1.4, 1.0], gap="large")
-        with e_left:
-            st.markdown(f"**ID Peraturan:** `{rule['rule_id']}` (Status: `{status}`)")
-            st.markdown(f"**Keadaan Komponen:** {rule['condition_description']}")
-            st.markdown(f"**Cadangan Pemeriksaan / Tindakan:**\n\n{rule['recommended_action']}")
-        with e_right:
-            st.markdown(f"**Sumber Teknikal:**\n\n{rule['technical_source']}")
-            st.markdown(f"**Batasan Penggunaan:**\n\n{rule['limitations']}")
-    elif status == "TIADA_PERATURAN":
-        st.warning(f"Status: {status}. {kb_res['message']}")
+    k1, k2, k3, k4 = st.columns(4, gap="medium")
+    with k1:
+        with st.container(border=True):
+            st.markdown(
+                f'<div class="kpi-label">Komponen &amp; Rekod</div>'
+                f'<div class="kpi-value">{diag["component_display_ms"]}</div>'
+                f'<div class="kpi-meta">{state["record_label"]}</div>',
+                unsafe_allow_html=True,
+            )
+    with k2:
+        with st.container(border=True):
+            st.markdown(
+                f'<div class="kpi-label">Keadaan Diramalkan</div>'
+                f'<div class="kpi-value">Label {diag["original_label"]}</div>'
+                f'<div class="kpi-meta">{diag["condition_description_ms"]}</div>',
+                unsafe_allow_html=True,
+            )
+    with k3:
+        with st.container(border=True):
+            st.markdown(
+                f'<div class="kpi-label">Keyakinan Ramalan</div>'
+                f'<div class="kpi-value">{prob_txt}</div>'
+                f'<div class="kpi-meta">Tahap: {sev_label}</div>',
+                unsafe_allow_html=True,
+            )
+    with k4:
+        with st.container(border=True):
+            st.markdown(
+                f'<div class="kpi-label">Model &amp; Masa Inferens</div>'
+                f'<div class="kpi-value">{inf_ms}</div>'
+                f'<div class="kpi-meta">{diag["selected_algorithm"]}</div>',
+                unsafe_allow_html=True,
+            )
+
+    with st.container(border=True):
+        st.markdown(
+            '<div class="card-title">Zon B: Taburan Kebarangkalian Kelas &amp; Bacaan Sensor Utama</div>',
+            unsafe_allow_html=True,
+        )
+        b_left, b_right = st.columns([1.35, 1.0], gap="large")
+        with b_left:
+            if diag["probabilities"]:
+                prob_df = pd.DataFrame(
+                    [
+                        {"Kelas Keadaan": k, "Kebarangkalian (%)": round(v * 100, 2)}
+                        for k, v in diag["probabilities"].items()
+                    ]
+                )
+                st.dataframe(
+                    prob_df,
+                    use_container_width=True,
+                    hide_index=True,
+                    column_config={
+                        "Kebarangkalian (%)": st.column_config.ProgressColumn(
+                            "Kebarangkalian (%)",
+                            format="%.2f%%",
+                            min_value=0,
+                            max_value=100,
+                        )
+                    },
+                )
+        with b_right:
+            if state.get("sensor_snapshot") is not None and not state["sensor_snapshot"].empty:
+                st.dataframe(state["sensor_snapshot"], use_container_width=True, hide_index=True)
+
+# ===========================================================================
+# ZON C (SHAP SETEMPAT) & ZON D (SHAP GLOBAL) — 2 KAD GRAF BERSEBELAHAN
+# ===========================================================================
+col_c, col_d = st.columns(2, gap="medium")
+
+with col_c:
+    with st.container(border=True):
+        st.markdown(
+            '<div class="card-title">Zon C: Penerangan SHAP Setempat (Rekod Ini Sahaja)</div>',
+            unsafe_allow_html=True,
+        )
+        if state is None:
+            st.markdown(
+                '<div class="card-subtitle">Menerangkan sebab model memilih kelas keadaan bagi satu rekod kitaran semasa selepas diagnosis dijalankan.</div>',
+                unsafe_allow_html=True,
+            )
+        elif state["local_shap_error"] or state["local_shap"] is None:
+            st.warning(
+                f"Amaran: {state['local_shap_error']} "
+                "(Hasil diagnosis di Zon B tetap dikekalkan.)"
+            )
+        else:
+            lshap = state["local_shap"]
+            diag = state["diagnosis"]
+            top_df = lshap["top_contributions"].iloc[::-1].copy()
+            y_labels = [format_chart_label(c) for c in top_df["Ciri"]]
+
+            st.markdown(
+                f'<div class="card-subtitle"><b>Mengapa model meramalkan {diag["condition_description_ms"]} bagi rekod ini?</b></div>',
+                unsafe_allow_html=True,
+            )
+            st.write(build_local_shap_summary_ms(lshap["top_contributions"], diag["condition_description_ms"]))
+
+            fig, ax = plt.subplots(figsize=(6.5, 3.8))
+            style_matplotlib_axes(fig, ax)
+            colors = [PLOT_COLORS["pos"] if v >= 0 else PLOT_COLORS["neg"] for v in top_df["Nilai_SHAP"]]
+            ax.barh(y_labels, top_df["Nilai_SHAP"], color=colors, height=0.66)
+            ax.axvline(0, color=PLOT_COLORS["text"], linewidth=0.9, alpha=0.7)
+            ax.set_xlabel(f"Sumbangan SHAP (Skala: {lshap['output_scale']})", fontsize=8.6)
+            plt.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            plt.close(fig)
+
+            st.caption(
+                f"Bar merah meningkatkan skor ke arah kelas diramalkan; bar biru menolaknya. "
+                f"Penerang: {lshap['explainer_type']} | Masa penjanaan SHAP: {lshap['shap_time_s'] * 1000:.2f} ms."
+            )
+
+with col_d:
+    with st.container(border=True):
+        st.markdown(
+            '<div class="card-title">Zon D: Penerangan SHAP Global (Keseluruhan Model)</div>',
+            unsafe_allow_html=True,
+        )
+        if state is None:
+            st.markdown(
+                '<div class="card-subtitle">Memaparkan sensor yang paling kerap menjadi rujukan utama model merentas semua kitaran latihan.</div>',
+                unsafe_allow_html=True,
+            )
+        elif state["global_shap_error"] or state["global_shap"] is None:
+            st.warning(state["global_shap_error"] or "Ringkasan SHAP global tidak tersedia.")
+        else:
+            gshap = state["global_shap"]
+            diag = state["diagnosis"]
+            g_df = gshap["summary_df"].head(10).iloc[::-1].copy()
+            y_labels_g = [format_chart_label(c) for c in g_df["feature"]]
+
+            st.markdown(
+                f'<div class="card-subtitle"><b>Sensor manakah yang paling mempengaruhi model {diag["component_display_ms"]} secara keseluruhan?</b></div>',
+                unsafe_allow_html=True,
+            )
+            st.write(build_global_shap_summary_ms(gshap["summary_df"], diag["component_display_ms"]))
+
+            fig, ax = plt.subplots(figsize=(6.5, 3.8))
+            style_matplotlib_axes(fig, ax)
+            ax.barh(y_labels_g, g_df["mean_abs_shap_overall"], color=PLOT_COLORS["global"], height=0.66)
+            ax.set_xlabel("Purata Pengaruh Mutlak SHAP (mean |SHAP|)", fontsize=8.6)
+            plt.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            plt.close(fig)
+
+            st.caption(
+                f"Dijana daripada {gshap.get('sample_size', 'N/A')} sampel set latihan "
+                f"({gshap.get('selected_algorithm', '')}). Nilai SHAP menerangkan sumbangan ciri kepada model, "
+                "bukan bukti punca kerosakan fizikal."
+            )
+
+# ===========================================================================
+# ZON E: CADANGAN TINDAKAN PENYELENGGARAAN (KAD PENUH)
+# ===========================================================================
+with st.container(border=True):
+    st.markdown(
+        '<div class="card-title">Zon E: Cadangan Tindakan Penyelenggaraan (Pangkalan Pengetahuan)</div>',
+        unsafe_allow_html=True,
+    )
+    if state is None:
+        st.markdown(
+            '<div class="card-subtitle">Cadangan pemeriksaan awal, rujukan teknikal rasmi, dan batasan penggunaan daripada <code>rules_kb.json</code> akan dipaparkan di sini.</div>',
+            unsafe_allow_html=True,
+        )
     else:
-        st.error(f"Status: {status}. {kb_res['message']}")
+        kb_res = state["kb_result"]
+        status = kb_res["status"]
 
-# Peringatan Tetap
+        if status == "DITEMUI" and kb_res["rule"] is not None:
+            rule = kb_res["rule"]
+            e_left, e_right = st.columns([1.4, 1.0], gap="large")
+            with e_left:
+                st.markdown(f"**ID Peraturan:** `{rule['rule_id']}` (Status: `{status}`)")
+                st.markdown(f"**Keadaan Komponen:** {rule['condition_description']}")
+                st.markdown(f"**Cadangan Pemeriksaan / Tindakan:**\n\n{rule['recommended_action']}")
+            with e_right:
+                st.markdown(f"**Sumber Teknikal:**\n\n{rule['technical_source']}")
+                st.markdown(f"**Batasan Penggunaan:**\n\n{rule['limitations']}")
+        elif status == "TIADA_PERATURAN":
+            st.warning(f"Status: {status}. {kb_res['message']}")
+        else:
+            st.error(f"Status: {status}. {kb_res['message']}")
+
 st.markdown(
     '<div class="disclaimer-note">'
     "<strong>Peringatan:</strong> Hasil diagnosis, penerangan SHAP, dan cadangan tindakan berfungsi sebagai "
