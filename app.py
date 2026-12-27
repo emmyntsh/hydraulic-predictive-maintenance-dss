@@ -146,23 +146,21 @@ def render_zone_header(zone_tag: str, title: str, subtitle: Optional[str] = None
 
 
 def render_probability_bars(component_name: str, probabilities: Dict[str, float]) -> None:
-    """Memaparkan bar kebarangkalian berkod warna semantik (Hijau=Normal, Oren=Sederhana, Merah=Kritikal)."""
+    """Memaparkan bar kebarangkalian sebaris dengan teks (Hijau=Normal, Oren=Sederhana, Merah=Kritikal; Hitam jika 0%)."""
     rows_html = []
     for label_text, prob in probabilities.items():
-        # Format kunci daripada inference.py: "<original_label> — <description_ms>"
         orig_lbl = label_text.split("—")[0].strip().split("-")[0].strip()
         style = get_semantic_style(component_name, orig_lbl)
         pct = max(0.0, min(100.0, prob * 100.0))
+        pct_color = "#1E293B" if pct <= 0.005 else style["color"]
         rows_html.append(
             f"""
-            <div class="prob-row">
-                <div class="prob-row-top">
-                    <span class="prob-label">{label_text}</span>
-                    <span class="prob-pct" style="color: {style['color']};">{pct:.2f}%</span>
-                </div>
+            <div class="prob-row-inline">
+                <span class="prob-label">{label_text}</span>
                 <div class="prob-track">
                     <div class="prob-fill" style="width: {pct:.2f}%; background-color: {style['bar']};"></div>
                 </div>
+                <span class="prob-pct" style="color: {pct_color};">{pct:.2f}%</span>
             </div>
             """
         )
@@ -260,9 +258,15 @@ st.markdown(
         line-height: 1.45;
     }
 
-    /* Kad KPI Zon B */
+    /* Kad KPI Zon B — ketinggian seragam */
+    .kpi-card-inner {
+        min-height: 82px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
     .kpi-label {
-        font-size: 0.80rem;
+        font-size: 0.78rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.04em;
@@ -270,43 +274,35 @@ st.markdown(
         margin-bottom: 0.25rem;
     }
     .kpi-value {
-        font-size: 1.45rem;
+        font-size: 1.38rem;
         font-weight: 800;
         color: #0F172A;
         line-height: 1.2;
-        margin-bottom: 0.22rem;
+        margin-bottom: 0.25rem;
     }
     .kpi-meta {
         font-size: 0.86rem;
         color: #475569;
         line-height: 1.35;
     }
-    .kpi-status-pill {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 6px;
-        font-size: 0.80rem;
-        font-weight: 700;
-        margin-top: 2px;
-    }
 
-    /* Bar Kebarangkalian Berkod Warna Semantik */
-    .prob-row {
-        margin-bottom: 0.72rem;
-    }
-    .prob-row-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 0.25rem;
-        font-size: 0.90rem;
+    /* Bar Kebarangkalian Sebaris dengan Teks */
+    .prob-row-inline {
+        display: grid;
+        grid-template-columns: minmax(170px, 1.4fr) minmax(90px, 1.0fr) 64px;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 0.68rem;
     }
     .prob-label {
         color: #1E293B;
+        font-size: 0.89rem;
         font-weight: 500;
     }
     .prob-pct {
+        font-size: 0.89rem;
         font-weight: 700;
+        text-align: right;
         font-variant-numeric: tabular-nums;
     }
     .prob-track {
@@ -549,33 +545,41 @@ else:
     with k1:
         with st.container(border=True):
             st.markdown(
+                f'<div class="kpi-card-inner">'
                 f'<div class="kpi-label">Komponen &amp; Rekod</div>'
                 f'<div class="kpi-value">{diag["component_display_ms"]}</div>'
-                f'<div class="kpi-meta">{state["record_label"]}</div>',
+                f'<div class="kpi-meta">{state["record_label"]}</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
     with k2:
         with st.container(border=True):
             st.markdown(
+                f'<div class="kpi-card-inner">'
                 f'<div class="kpi-label">Keadaan Diramalkan</div>'
-                f'<div class="kpi-value" style="color: {sem["color"]};">Label {diag["original_label"]}</div>'
-                f'<div class="kpi-meta">{diag["condition_description_ms"]}</div>',
+                f'<div class="kpi-value">Label {diag["original_label"]}</div>'
+                f'<div class="kpi-meta">{diag["condition_description_ms"]}</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
     with k3:
         with st.container(border=True):
             st.markdown(
+                f'<div class="kpi-card-inner">'
                 f'<div class="kpi-label">Keyakinan Ramalan</div>'
                 f'<div class="kpi-value" style="color: {sem["color"]};">{prob_txt}</div>'
-                f'<span class="kpi-status-pill" style="color: {sem["color"]}; background-color: {sem["bg"]}; border: 1px solid {sem["border"]};">{sem["status_text"]}</span>',
+                f'<div class="kpi-meta" style="color: {sem["color"]}; font-weight: 600;">{sem["status_text"]}</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
     with k4:
         with st.container(border=True):
             st.markdown(
+                f'<div class="kpi-card-inner">'
                 f'<div class="kpi-label">Model &amp; Masa Inferens</div>'
-                f'<div class="kpi-value">{inf_ms}</div>'
-                f'<div class="kpi-meta">{diag["selected_algorithm"]}</div>',
+                f'<div class="kpi-value" style="color: #0F4C81;">{diag["selected_algorithm"]}</div>'
+                f'<div class="kpi-meta">Masa inferens: {inf_ms}</div>'
+                f'</div>',
                 unsafe_allow_html=True,
             )
 
