@@ -202,28 +202,31 @@ st.markdown(
         max-width: 1380px !important;
     }}
 
-    /* Kad Zon (st.container border=True) */
+    /* Kad Zon — guna kontras latar lembut tanpa bingkai tebal */
     [data-testid="stVerticalBlockBorderWrapper"] {{
         background-color: {T['card_bg']} !important;
-        border: 1px solid {T['border']} !important;
-        border-radius: 12px !important;
-        padding: 4px 6px !important;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        border: 1px solid {'rgba(148, 163, 184, 0.14)' if is_dark else 'rgba(15, 23, 42, 0.06)'} !important;
+        border-radius: 14px !important;
+        padding: 6px 10px !important;
+        box-shadow: {'0 4px 18px rgba(0, 0, 0, 0.25)' if is_dark else '0 3px 14px rgba(15, 23, 42, 0.05)'};
     }}
 
-    /* Teks & Label Streamlit */
-    .stMarkdown, .stMarkdown p, .stCaption, label, .stRadio label, .stSelectbox label {{
+    /* Teks & Tipografi Lebih Jelas & Mudah Dibaca */
+    .stMarkdown, .stMarkdown p, label, .stRadio label, .stSelectbox label {{
         color: {T['text']} !important;
+        font-size: 0.93rem !important;
     }}
     .stCaption, .stCaption p {{
         color: {T['muted']} !important;
+        font-size: 0.90rem !important;
+        line-height: 1.55 !important;
     }}
 
     /* Input Widgets */
     div[data-baseweb="select"] > div,
     [data-testid="stFileUploaderDropzone"] {{
         background-color: {T['input_bg']} !important;
-        border-color: {T['border']} !important;
+        border-color: {'rgba(148, 163, 184, 0.22)' if is_dark else '#CBD5E1'} !important;
         color: {T['text']} !important;
         border-radius: 8px !important;
     }}
@@ -234,8 +237,9 @@ st.markdown(
         border: 1px solid {T['accent']} !important;
         color: #FFFFFF !important;
         font-weight: 600 !important;
+        font-size: 0.95rem !important;
         border-radius: 8px !important;
-        padding: 0.55rem 1rem !important;
+        padding: 0.52rem 1rem !important;
         transition: all 0.18s ease-in-out;
     }}
     button[kind="primary"]:hover {{
@@ -246,66 +250,73 @@ st.markdown(
     /* Banner Tajuk */
     .hero-banner {{
         background: {T['banner_bg']};
-        border: 1px solid {T['banner_border']};
-        border-radius: 12px;
-        padding: 18px 24px;
-        margin-bottom: 14px;
+        border: none;
+        border-radius: 14px;
+        padding: 16px 24px;
+        margin-bottom: 12px;
         color: #FFFFFF;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
     }}
     .hero-title {{
-        font-size: 1.28rem;
+        font-size: 1.24rem;
         font-weight: 700;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.25px;
         margin: 0;
         color: #FFFFFF;
     }}
     .hero-sub {{
-        font-size: 0.86rem;
+        font-size: 0.92rem;
         color: #CBD5E1;
         margin-top: 4px;
     }}
 
     /* Tajuk Zon */
     .zone-header {{
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         font-weight: 700;
-        letter-spacing: 0.7px;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
         color: {T['zone_title']};
-        border-bottom: 1px solid {T['border']};
-        padding-bottom: 8px;
-        margin-bottom: 14px;
+        border-bottom: 1px solid {'rgba(148, 163, 184, 0.16)' if is_dark else 'rgba(15, 23, 42, 0.08)'};
+        padding-bottom: 7px;
+        margin-bottom: 12px;
     }}
 
-    /* KPI Mini-Cards dalam Zon B */
+    /* KPI Mini-Cards dalam Zon B — kontras permukaan lembut tanpa border keras */
     .kpi-grid {{
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-bottom: 14px;
+        gap: 10px;
+        margin-bottom: 12px;
+    }}
+    .kpi-grid-4 {{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 12px;
     }}
     .kpi-card {{
         background-color: {T['subcard_bg']};
-        border: 1px solid {T['border']};
+        border: none;
         border-radius: 10px;
         padding: 12px 14px;
     }}
     .kpi-label {{
-        font-size: 0.75rem;
+        font-size: 0.78rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.45px;
         color: {T['muted']};
         margin-bottom: 4px;
     }}
     .kpi-value {{
-        font-size: 1.15rem;
+        font-size: 1.14rem;
         font-weight: 700;
         color: {T['text']};
         line-height: 1.3;
     }}
     .kpi-sub {{
-        font-size: 0.8rem;
+        font-size: 0.86rem;
         color: {T['muted']};
         margin-top: 3px;
     }}
@@ -338,15 +349,15 @@ st.markdown(
     /* Kad Peraturan Zon E */
     .kb-box {{
         background-color: {T['subcard_bg']};
-        border: 1px solid {T['border']};
+        border: none;
         border-left: 4px solid {T['accent']};
         border-radius: 10px;
-        padding: 14px 18px;
+        padding: 16px 20px;
     }}
     .kb-row {{
-        margin-bottom: 8px;
-        font-size: 0.91rem;
-        line-height: 1.55;
+        margin-bottom: 9px;
+        font-size: 0.94rem;
+        line-height: 1.6;
         color: {T['text']};
     }}
     .kb-label {{
@@ -357,15 +368,15 @@ st.markdown(
     /* Peringatan Tetap */
     .footer-disclaimer {{
         background-color: {T['disc_bg']};
-        border: 1px solid {T['disc_border']};
+        border: none;
         border-left: 4px solid {T['disc_border']};
         color: {T['disc_text']};
-        padding: 11px 16px;
+        padding: 12px 18px;
         border-radius: 8px;
         text-align: center;
-        font-size: 0.85rem;
+        font-size: 0.90rem;
         font-weight: 600;
-        margin-top: 16px;
+        margin-top: 14px;
     }}
     </style>
     """,
@@ -415,11 +426,20 @@ with col_a:
     with st.container(border=True):
         st.markdown('<div class="zone-header">Zon A · Input Data &amp; Pilihan Komponen</div>', unsafe_allow_html=True)
 
-        selected_display = st.selectbox(
-            "Pilih Komponen Sasaran",
-            options=list(component_options.keys()),
-            index=0,
-        )
+        a_col1, a_col2 = st.columns([1.25, 1.0], gap="small")
+        with a_col1:
+            selected_display = st.selectbox(
+                "Komponen Sasaran",
+                options=list(component_options.keys()),
+                index=0,
+            )
+        with a_col2:
+            input_mode = st.radio(
+                "Sumber Input",
+                options=["Rekod UCI", "Muat Naik CSV"],
+                horizontal=True,
+            )
+
         selected_comp = component_options[selected_display]
         comp_ready = is_component_ready(selected_comp)
 
@@ -428,12 +448,6 @@ with col_a:
                 f"Artifak model bagi komponen **{COMPONENTS[selected_comp]}** belum tersedia. "
                 "Sila pilih komponen bertanda **[Aktif]**."
             )
-
-        input_mode = st.radio(
-            "Sumber Input",
-            options=["Rekod UCI", "Muat Naik CSV"],
-            horizontal=True,
-        )
 
         uci_df = get_cached_uci_features(UCI_FEATURES_PATH)
         selected_cycle_id = None
@@ -556,14 +570,37 @@ with col_b:
         state = st.session_state["diagnosis_state"]
 
         if state is None:
+            active_count = sum(1 for k in COMPONENTS if is_component_ready(k))
             st.markdown(
                 f"""
-                <div class="kpi-card" style="padding: 26px 20px; text-align: center; margin-top: 8px;">
-                    <div style="font-size: 1rem; font-weight: 600; color: {T['text']}; margin-bottom: 6px;">
-                        Sedia untuk Diagnosis
+                <div class="kpi-card" style="padding: 16px 18px;">
+                    <div style="font-size: 0.98rem; font-weight: 700; color: {T['text']}; margin-bottom: 4px;">
+                        Sistem Sedia untuk Diagnosis
                     </div>
-                    <div style="font-size: 0.87rem; color: {T['muted']};">
-                        Pilih komponen sasaran serta rekod UCI atau muat naik fail CSV di <b>Zon A</b>, kemudian klik <b>Jalankan Diagnosis</b> untuk memaparkan keputusan model, penerangan SHAP dan cadangan tindakan.
+                    <div style="font-size: 0.91rem; color: {T['muted']}; line-height: 1.55;">
+                        Pilih komponen sasaran serta rekod UCI atau muat naik fail CSV di <b>Zon A</b>, kemudian klik <b>Jalankan Diagnosis</b> untuk memaparkan ramalan keadaan, penerangan SHAP dan cadangan penyelenggaraan.
+                    </div>
+                </div>
+                <div class="kpi-grid-4">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Komponen Aktif</div>
+                        <div class="kpi-value">{active_count} / 4</div>
+                        <div class="kpi-sub">Penyejuk · Injap · Pam · Akumulator</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Rekod UCI</div>
+                        <div class="kpi-value">2,205</div>
+                        <div class="kpi-sub">102 ciri statistik / kitaran</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Penerangan XAI</div>
+                        <div class="kpi-value">SHAP</div>
+                        <div class="kpi-sub">Setempat &amp; Global</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Peraturan KB</div>
+                        <div class="kpi-value">14</div>
+                        <div class="kpi-sub">ISO 4413 &amp; ISO 4406</div>
                     </div>
                 </div>
                 """,
@@ -662,7 +699,7 @@ with col_c:
             top_df = lshap["top_contributions"].iloc[::-1].copy()
             y_labels = [format_chart_label(c) for c in top_df["Ciri"]]
 
-            fig, ax = plt.subplots(figsize=(6.8, 4.4))
+            fig, ax = plt.subplots(figsize=(6.6, 3.8))
             style_matplotlib_axes(fig, ax)
             colors = [T["bar_pos"] if v >= 0 else T["bar_neg"] for v in top_df["Nilai_SHAP"]]
             ax.barh(y_labels, top_df["Nilai_SHAP"], color=colors, height=0.68)
