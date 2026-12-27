@@ -1,0 +1,411 @@
+{
+  "environment": {
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "components": {
+    "cooler": {
+      "display_ms": "Penyejuk",
+      "validation_comparison": [
+        {
+          "Algoritma": "Random Forest",
+          "F1 Makro (Val)": 1.0,
+          "Ketepatan (Val)": 1.0,
+          "Ketepatan Seimbang (Val)": 1.0,
+          "Kepersisan Makro (Val)": 1.0,
+          "Dapatan Semula Makro (Val)": 1.0,
+          "Masa Latihan (s)": 0.71,
+          "Masa Inferens (ms)": 30.1237,
+          "Hiperparameter Terbaik": "{'n_estimators': 100, 'max_depth': 15, 'min_samples_leaf': 1, 'class_weight': 'balanced'}"
+        }
+      ],
+      "selected_model": "Random Forest",
+      "test_metrics": {
+        "Macro_F1": 0.997,
+        "Accuracy": 0.997,
+        "Balanced_Accuracy": 0.997,
+        "Macro_Precision": 0.997,
+        "Macro_Recall": 0.997,
+        "inference_ms": 26.7393
+      },
+      "confusion_matrix": [
+        [
+          110,
+          0,
+          0
+        ],
+        [
+          1,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          111
+        ]
+      ],
+      "top10_global_shap": [
+        {
+          "feature": "CE_median",
+          "mean_abs_shap_overall": 0.043597434464512926
+        },
+        {
+          "feature": "CE_max",
+          "mean_abs_shap_overall": 0.034280831410702206
+        },
+        {
+          "feature": "CE_rms",
+          "mean_abs_shap_overall": 0.03304691566589663
+        },
+        {
+          "feature": "CE_min",
+          "mean_abs_shap_overall": 0.029616364393792814
+        },
+        {
+          "feature": "CP_mean",
+          "mean_abs_shap_overall": 0.027761255338278876
+        },
+        {
+          "feature": "CP_min",
+          "mean_abs_shap_overall": 0.027413859441744227
+        },
+        {
+          "feature": "CP_median",
+          "mean_abs_shap_overall": 0.024463995603197727
+        },
+        {
+          "feature": "TS4_mean",
+          "mean_abs_shap_overall": 0.020663390901161715
+        },
+        {
+          "feature": "CE_mean",
+          "mean_abs_shap_overall": 0.018719412567440297
+        },
+        {
+          "feature": "PS5_median",
+          "mean_abs_shap_overall": 0.018647082201209936
+        }
+      ],
+      "sample_local_test": {
+        "cycle_id": 695,
+        "predicted_class": 0,
+        "probabilities": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "shap_local_ms": 0.42
+      }
+    },
+    "valve": {
+      "display_ms": "Injap",
+      "validation_comparison": [
+        {
+          "Algoritma": "Random Forest",
+          "F1 Makro (Val)": 0.9893,
+          "Ketepatan (Val)": 0.9909,
+          "Ketepatan Seimbang (Val)": 0.9893,
+          "Kepersisan Makro (Val)": 0.9893,
+          "Dapatan Semula Makro (Val)": 0.9893,
+          "Masa Latihan (s)": 1.5492,
+          "Masa Inferens (ms)": 36.364,
+          "Hiperparameter Terbaik": "{'n_estimators': 100, 'max_depth': None, 'min_samples_leaf': 1, 'class_weight': 'balanced'}"
+        }
+      ],
+      "selected_model": "Random Forest",
+      "test_metrics": {
+        "Macro_F1": 0.9736,
+        "Accuracy": 0.9789,
+        "Balanced_Accuracy": 0.9707,
+        "Macro_Precision": 0.9768,
+        "Macro_Recall": 0.9707,
+        "inference_ms": 29.2616
+      },
+      "confusion_matrix": [
+        [
+          54,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          51,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          51,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          168
+        ]
+      ],
+      "top10_global_shap": [
+        {
+          "feature": "PS2_std",
+          "mean_abs_shap_overall": 0.0399618292812512
+        },
+        {
+          "feature": "FS1_max",
+          "mean_abs_shap_overall": 0.03312733614003771
+        },
+        {
+          "feature": "SE_rms",
+          "mean_abs_shap_overall": 0.027862190930726526
+        },
+        {
+          "feature": "SE_mean",
+          "mean_abs_shap_overall": 0.02470955630711255
+        },
+        {
+          "feature": "SE_std",
+          "mean_abs_shap_overall": 0.02403082453609096
+        },
+        {
+          "feature": "FS1_mean",
+          "mean_abs_shap_overall": 0.02153747908880133
+        },
+        {
+          "feature": "PS2_mean",
+          "mean_abs_shap_overall": 0.01977947790799299
+        },
+        {
+          "feature": "PS1_std",
+          "mean_abs_shap_overall": 0.018323502066051885
+        },
+        {
+          "feature": "FS1_std",
+          "mean_abs_shap_overall": 0.014253717576205988
+        },
+        {
+          "feature": "FS1_median",
+          "mean_abs_shap_overall": 0.012937723540371919
+        }
+      ],
+      "sample_local_test": {
+        "cycle_id": 2039,
+        "predicted_class": 1,
+        "probabilities": [
+          0.03,
+          0.77,
+          0.19,
+          0.01
+        ],
+        "shap_local_ms": 10.45
+      }
+    },
+    "pump": {
+      "display_ms": "Pam",
+      "validation_comparison": [
+        {
+          "Algoritma": "Random Forest",
+          "F1 Makro (Val)": 0.9955,
+          "Ketepatan (Val)": 0.997,
+          "Ketepatan Seimbang (Val)": 0.9955,
+          "Kepersisan Makro (Val)": 0.9956,
+          "Dapatan Semula Makro (Val)": 0.9955,
+          "Masa Latihan (s)": 0.5807,
+          "Masa Inferens (ms)": 35.7154,
+          "Hiperparameter Terbaik": "{'n_estimators': 100, 'max_depth': 15, 'min_samples_leaf': 1, 'class_weight': 'balanced'}"
+        }
+      ],
+      "selected_model": "Random Forest",
+      "test_metrics": {
+        "Macro_F1": 0.991,
+        "Accuracy": 0.994,
+        "Balanced_Accuracy": 0.991,
+        "Macro_Precision": 0.9912,
+        "Macro_Recall": 0.991,
+        "inference_ms": 35.3808
+      },
+      "confusion_matrix": [
+        [
+          183,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          2
+        ],
+        [
+          0,
+          0,
+          74
+        ]
+      ],
+      "top10_global_shap": [
+        {
+          "feature": "SE_rms",
+          "mean_abs_shap_overall": 0.06414889102577095
+        },
+        {
+          "feature": "FS1_median",
+          "mean_abs_shap_overall": 0.06040189021045039
+        },
+        {
+          "feature": "FS1_mean",
+          "mean_abs_shap_overall": 0.055510925489939744
+        },
+        {
+          "feature": "SE_median",
+          "mean_abs_shap_overall": 0.042631496381784074
+        },
+        {
+          "feature": "SE_std",
+          "mean_abs_shap_overall": 0.03806315203247122
+        },
+        {
+          "feature": "FS1_rms",
+          "mean_abs_shap_overall": 0.03619661193475424
+        },
+        {
+          "feature": "SE_mean",
+          "mean_abs_shap_overall": 0.030113177262309738
+        },
+        {
+          "feature": "FS1_std",
+          "mean_abs_shap_overall": 0.019255345855846834
+        },
+        {
+          "feature": "EPS1_median",
+          "mean_abs_shap_overall": 0.012591006620872572
+        },
+        {
+          "feature": "SE_max",
+          "mean_abs_shap_overall": 0.011682257833709466
+        }
+      ],
+      "sample_local_test": {
+        "cycle_id": 366,
+        "predicted_class": 2,
+        "probabilities": [
+          0.03,
+          0.29,
+          0.68
+        ],
+        "shap_local_ms": 2.06
+      }
+    },
+    "accumulator": {
+      "display_ms": "Akumulator",
+      "validation_comparison": [
+        {
+          "Algoritma": "Random Forest",
+          "F1 Makro (Val)": 0.98,
+          "Ketepatan (Val)": 0.9819,
+          "Ketepatan Seimbang (Val)": 0.9834,
+          "Kepersisan Makro (Val)": 0.977,
+          "Dapatan Semula Makro (Val)": 0.9834,
+          "Masa Latihan (s)": 0.91,
+          "Masa Inferens (ms)": 35.8667,
+          "Hiperparameter Terbaik": "{'n_estimators': 100, 'max_depth': 15, 'min_samples_leaf': 1, 'class_weight': None}"
+        }
+      ],
+      "selected_model": "Random Forest",
+      "test_metrics": {
+        "Macro_F1": 0.9735,
+        "Accuracy": 0.9789,
+        "Balanced_Accuracy": 0.9729,
+        "Macro_Precision": 0.9743,
+        "Macro_Recall": 0.9729,
+        "inference_ms": 35.8166
+      },
+      "confusion_matrix": [
+        [
+          120,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          56,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          58,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          90
+        ]
+      ],
+      "top10_global_shap": [
+        {
+          "feature": "FS2_rms",
+          "mean_abs_shap_overall": 0.01822323305546563
+        },
+        {
+          "feature": "FS2_mean",
+          "mean_abs_shap_overall": 0.014849777062406191
+        },
+        {
+          "feature": "FS2_median",
+          "mean_abs_shap_overall": 0.014445204018105721
+        },
+        {
+          "feature": "PS5_median",
+          "mean_abs_shap_overall": 0.012614006182397396
+        },
+        {
+          "feature": "FS2_min",
+          "mean_abs_shap_overall": 0.010977465343622208
+        },
+        {
+          "feature": "SE_rms",
+          "mean_abs_shap_overall": 0.010923382215698541
+        },
+        {
+          "feature": "TS1_mean",
+          "mean_abs_shap_overall": 0.010901908998238436
+        },
+        {
+          "feature": "TS4_rms",
+          "mean_abs_shap_overall": 0.00994133542921383
+        },
+        {
+          "feature": "TS4_max",
+          "mean_abs_shap_overall": 0.009762768755543246
+        },
+        {
+          "feature": "TS1_rms",
+          "mean_abs_shap_overall": 0.009108797524495772
+        }
+      ],
+      "sample_local_test": {
+        "cycle_id": 1414,
+        "predicted_class": 0,
+        "probabilities": [
+          0.834,
+          0.1543,
+          0.011,
+          0.0006
+        ],
+        "shap_local_ms": 9.43
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-26",
+  "rules": [
+    {
+      "rule_id": "KB-CLR-00",
+      "component_name": "cooler",
+      "original_label": 3,
+      "condition_description": "Penyejuk hampir gagal sepenuhnya (Kecekapan 3%)",
+      "recommended_action": "Laksanakan pemeriksaan segera ke atas unit penyejuk minyak hidraulik: (1) periksa operasi kipas/motor penyejuk dan aliran media penyejukan, (2) semak sekatan atau kekotoran pada teras penukar haba (heat exchanger), dan (3) pantau suhu bendalir (TS1–TS4) bagi mengelakkan kemerosotan kelikatan minyak dan kerosakan pengedap.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements, Section 5.4.6 Heat exchangers); Helwig, Pignanelli & Schütze (2015), UCI Hydraulic System Test Rig Documentation.",
+      "limitations": "Cadangan ini berasaskan data rig ujian hidraulik UCI dan bersifat sokongan keputusan teknikal sahaja. Pengesahan fizikal dan langkah keselamatan oleh juruteknik tetap diperlukan."
+    },
+    {
+      "rule_id": "KB-CLR-01",
+      "component_name": "cooler",
+      "original_label": 20,
+      "condition_description": "Kecekapan penyejuk berkurang (Kecekapan 20%)",
+      "recommended_action": "Jadualkan penyelenggaraan pencegahan berfokus pada sistem penyejukan: (1) bersihkan sirip/saluran penukar haba daripada habuk atau enapan, (2) semak kecekapan penyejukan (CE) dan kuasa penyejukan (CP) berbanding paras asas, dan (3) periksa paras serta kualiti bendalir hidraulik.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Penurunan kecekapan penyejukan pada rig ujian disimulasikan melalui pelarasan kitaran tugas kipas. Penilaian keadaan persekitaran dan beban sebenar diperlukan sebelum tindakan pembaikan."
+    },
+    {
+      "rule_id": "KB-CLR-02",
+      "component_name": "cooler",
+      "original_label": 100,
+      "condition_description": "Penyejuk beroperasi pada kecekapan penuh (100% — Normal)",
+      "recommended_action": "Teruskan operasi normal dan pemantauan berkala suhu bendalir hidraulik (TS1–TS4) serta kebersihan penukar haba mengikut jadual penyelenggaraan pencegahan sedia ada.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Status normal berdasarkan ciri statistik satu kitaran operasi rig ujian dan tidak menggantikan pemeriksaan berkala fizikal di lapangan."
+    },
+    {
+      "rule_id": "KB-VLV-00",
+      "component_name": "valve",
+      "original_label": 73,
+      "condition_description": "Injap hampir gagal sepenuhnya (Tahap pensuisan 73%)",
+      "recommended_action": "Laksanakan pemeriksaan teknikal segera ke atas injap kawalan berkadaran/arah: (1) uji tindak balas pensuisan solenoid dan arus kawalan injap, (2) periksa kemungkinan gelendong injap (spool) tersekat akibat pencemaran zarah bendalir, dan (3) nilai keperluan pembersihan, penentukuran semula atau penggantian injap.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Valves); ISO 4406:2021 (Fluid contamination coding); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Cadangan ini bersifat sokongan keputusan dan bukan arahan penghentian automatik. Prosedur nyah-tekanan sistem (depressurization) wajib dipatuhi sebelum sebarang pemeriksaan injap."
+    },
+    {
+      "rule_id": "KB-VLV-01",
+      "component_name": "valve",
+      "original_label": 80,
+      "condition_description": "Injap mengalami kelewatan pensuisan serius (Tahap 80%)",
+      "recommended_action": "Utamakan pemeriksaan unit injap hidraulik pada tingkap penyelenggaraan terdekat: (1) semak kestabilan isyarat elektrik dan gegelung solenoid, (2) periksa penapis hidraulik dan tahap kebersihan minyak (ISO 4406) bagi mengesan punca geseran dalaman injap, dan (3) pantau profil tekanan PS1–PS3.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Valves); ISO 4406:2021; Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Kelewatan pensuisan pada set data UCI disimulasikan melalui pengurangan arus kawalan injap. Pengesahan diagnostik fizikal diperlukan untuk membezakan punca elektrik daripada punca mekanikal."
+    },
+    {
+      "rule_id": "KB-VLV-02",
+      "component_name": "valve",
+      "original_label": 90,
+      "condition_description": "Injap mengalami kelewatan pensuisan kecil (Tahap 90%)",
+      "recommended_action": "Rekodkan amaran awal dan pantau trend tindak balas injap merentas kitaran berikutnya: (1) semak sambungan pendawaian dan bekalan voltan injap semasa pemeriksaan rutin, dan (2) pastikan penukaran penapis minyak mengikut jadual.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Keadaan kemerosotan ringan mungkin bertindih dengan variasi beban biasa; semakan trend beberapa kitaran disyorkan sebelum penggantian komponen."
+    },
+    {
+      "rule_id": "KB-VLV-03",
+      "component_name": "valve",
+      "original_label": 100,
+      "condition_description": "Tingkah laku pensuisan injap optimum (100% — Normal)",
+      "recommended_action": "Teruskan operasi normal dan kekalkan jadual penyelenggaraan pencegahan serta pemantauan kebersihan bendalir hidraulik.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Keputusan ini bertindak sebagai sokongan keputusan berasaskan data eksperimen dan bukan jaminan ketiadaan kerosakan fizikal tersembunyi."
+    },
+    {
+      "rule_id": "KB-PMP-00",
+      "component_name": "pump",
+      "original_label": 0,
+      "condition_description": "Tiada kebocoran dalaman pam (Keadaan Normal)",
+      "recommended_action": "Teruskan operasi normal dan pemantauan berkala mengikut jadual penyelenggaraan pencegahan sedia ada. Pastikan tahap kebersihan bendalir hidraulik serta paras tekanan dan suhu operasi kekal dalam julat piawai.",
+      "technical_source": "Helwig, Pignanelli & Schütze (2015), UCI Hydraulic System Test Rig Documentation; ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements).",
+      "limitations": "Cadangan ini berasaskan data rig ujian hidraulik UCI dan bertindak sebagai sokongan keputusan awal sahaja. Pengesahan fizikal oleh jurutera atau juruteknik tetap diperlukan sekiranya terdapat gejala anomali di lapangan."
+    },
+    {
+      "rule_id": "KB-PMP-01",
+      "component_name": "pump",
+      "original_label": 1,
+      "condition_description": "Kebocoran dalaman pam lemah (Peringkat Awal Kemerosotan)",
+      "recommended_action": "Jadualkan pemeriksaan berfokus pada pam hidraulik dalam tempoh penyelenggaraan terdekat: (1) semak bacaan aliran saliran kotak pam (case drain flow) dan penurunan kecekapan isipadu (FS1/SE), (2) periksa kelikatan serta pencemaran bendalir hidraulik, dan (3) pantau trend peningkatan suhu minyak serta kuasa motor (EPS1).",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements); ISO 4406:2021 (Fluid contamination coding); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Label 'kebocoran dalaman lemah' merujuk kepada simulasi kebocoran terkawal pada rig ujian UCI. Keputusan tindakan sebenar perlu mengambil kira sejarah penyelenggaraan dan beban operasi semasa."
+    },
+    {
+      "rule_id": "KB-PMP-02",
+      "component_name": "pump",
+      "original_label": 2,
+      "condition_description": "Kebocoran dalaman pam serius (Risiko Kemerosotan Tinggi)",
+      "recommended_action": "Laksanakan pemeriksaan teknikal segera ke atas unit pam hidraulik: (1) uji kadar aliran keluar dan kecekapan isipadu pam (FS1/SE) serta kesan penurunan tekanan sistem, (2) periksa kehausan komponen dalaman pam, pengedap (seals) dan injap pelega tekanan, dan (3) nilai keperluan pembaikan atau penggantian komponen pam sebelum berlaku kegagalan tidak dirancang.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — General rules and safety requirements); Cummins et al. (2024), Explainable Predictive Maintenance Survey, IEEE Access 12; Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Cadangan ini bersifat sokongan keputusan teknikal dan BUKAN arahan penghentian atau pembaikan automatik. Penilaian akhir serta prosedur keselamatan (lockout/tagout) mestilah disahkan oleh juruteknik bertauliah."
+    },
+    {
+      "rule_id": "KB-ACC-00",
+      "component_name": "accumulator",
+      "original_label": 90,
+      "condition_description": "Tekanan akumulator hampir gagal sepenuhnya (90 bar)",
+      "recommended_action": "Laksanakan pemeriksaan teknikal segera ke atas akumulator hidraulik: (1) ukur tekanan pracas gas nitrogen (pre-charge pressure) menggunakan kit ujian bertauliah, (2) periksa integriti pundi (bladder), diafragma atau injap gas bagi mengesan kebocoran, dan (3) cas semula gas nitrogen atau ganti komponen rosak mengikut spesifikasi pengeluar.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Section 5.4.5 Gas-loaded accumulators); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Akumulator menyimpan tenaga bertekanan tinggi; sebarang pemeriksaan atau pengecasan semula gas nitrogen hanya boleh dilakukan oleh juruteknik terlatih selepas nyah-tekanan litar hidraulik sepenuhnya."
+    },
+    {
+      "rule_id": "KB-ACC-01",
+      "component_name": "accumulator",
+      "original_label": 100,
+      "condition_description": "Tekanan akumulator berkurang secara ketara (100 bar)",
+      "recommended_action": "Jadualkan pemeriksaan tekanan pracas gas akumulator dalam masa terdekat: (1) sahkan bacaan tekanan pracas gas nitrogen, (2) periksa injap pengisian gas dan sambungan pengedap bagi kebocoran perlahan, dan (3) pantau kestabilan tekanan litar (PS1–PS6) semasa perubahan beban.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Gas-loaded accumulators); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Cadangan ini bersifat sokongan keputusan awal dan tidak mengambil kira variasi suhu ambien sebenar yang boleh mempengaruhi tekanan gas akumulator di lapangan."
+    },
+    {
+      "rule_id": "KB-ACC-02",
+      "component_name": "accumulator",
+      "original_label": 115,
+      "condition_description": "Tekanan akumulator sedikit berkurang (115 bar)",
+      "recommended_action": "Pantau trend tekanan litar hidraulik dan sertakan semakan tekanan pracas gas nitrogen akumulator dalam jadual penyelenggaraan pencegahan berkala seterusnya.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Gas-loaded accumulators); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Penurunan kecil tekanan pracas perlu disahkan melalui pengukuran fizikal pada suhu rujukan piawai sebelum tindakan pengecasan semula dilakukan."
+    },
+    {
+      "rule_id": "KB-ACC-03",
+      "component_name": "accumulator",
+      "original_label": 130,
+      "condition_description": "Tekanan akumulator optimum (130 bar — Normal)",
+      "recommended_action": "Teruskan operasi normal dan kekalkan jadual semakan berkala tekanan pracas gas serta pemeriksaan keselamatan vesel akumulator mengikut garis panduan pengeluar.",
+      "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Gas-loaded accumulators); Helwig, Pignanelli & Schütze (2015).",
+      "limitations": "Status optimum merujuk kepada profil rig ujian UCI dan tidak menggantikan pemeriksaan keselamatan mandatori ke atas vesel bertekanan."
+    }
+  ]
+}
