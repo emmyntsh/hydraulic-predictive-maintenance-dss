@@ -36,7 +36,7 @@ from src.validation import validate_uploaded_csv
 # Konfigurasi Halaman & Laluan Projek
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Sistem Diagnosis Penyelenggaraan Hidraulik",
+    page_title="Sistem Sokongan Keputusan Penyelenggaraan Hidraulik",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -53,6 +53,9 @@ COMPONENTS = {
     "valve": "Injap",
     "accumulator": "Akumulator",
 }
+
+NORMAL_LABELS = {"pump": "0", "cooler": "100", "valve": "100", "accumulator": "130"}
+CRITICAL_LABELS = {"pump": "2", "cooler": "3", "valve": "73", "accumulator": "90"}
 
 
 # ---------------------------------------------------------------------------
@@ -91,43 +94,90 @@ def is_component_ready(component_key: str) -> bool:
     )
 
 
-def detect_native_dark_mode() -> bool:
-    """Mengesan tema asli Streamlit (Light/Dark) secara selamat."""
-    try:
-        theme = getattr(st.context, "theme", None)
-        if theme is not None:
-            t_type = getattr(theme, "type", None) or (theme.get("type") if isinstance(theme, dict) else None)
-            if t_type:
-                return str(t_type).lower() == "dark"
-    except Exception:
-        pass
-    return False
-
-
-def get_severity_level(component_name: str, original_label: Any) -> tuple[str, str]:
-    """Memulangkan (label_status, jenis_mesej) untuk paparan status kejuruteraan."""
+def get_semantic_style(component_name: str, original_label: Any) -> Dict[str, str]:
+    """
+    Memulangkan warna semantik mengikut keadaan komponen:
+    - Positif / Normal / Optimum -> Hijau
+    - Sederhana / Kemerosotan Awal -> Oren
+    - Negatif / Kritikal / Serius -> Merah
+    """
     comp = str(component_name).lower()
-    lbl = str(original_label)
-    normal_map = {"pump": "0", "cooler": "100", "valve": "100", "accumulator": "130"}
-    critical_map = {"pump": "2", "cooler": "3", "valve": "73", "accumulator": "90"}
-    if lbl == normal_map.get(comp):
-        return "Normal / Optimum", "success"
-    if lbl == critical_map.get(comp):
-        return "Kritikal / Pemeriksaan Segera", "error"
-    return "Amaran / Kemerosotan Awal", "warning"
+    lbl = str(original_label).strip()
+    if lbl == NORMAL_LABELS.get(comp):
+        return {
+            "status_text": "Normal / Optimum",
+            "color": "#15803D",
+            "bar": "#16A34A",
+            "bg": "#F0FDF4",
+            "border": "#BBF7D0",
+        }
+    if lbl == CRITICAL_LABELS.get(comp):
+        return {
+            "status_text": "Kritikal / Serius",
+            "color": "#B91C1C",
+            "bar": "#DC2626",
+            "bg": "#FEF2F2",
+            "border": "#FECACA",
+        }
+    return {
+        "status_text": "Amaran / Kemerosotan Awal",
+        "color": "#C2410C",
+        "bar": "#EA580C",
+        "bg": "#FFF7ED",
+        "border": "#FED7AA",
+    }
+
+
+def render_zone_header(zone_tag: str, title: str, subtitle: Optional[str] = None) -> None:
+    """Memaparkan kepala zon yang jelas untuk membezakan tajuk zon daripada sub-tajuk dan kandungan."""
+    sub_html = f'<div class="zone-sub">{subtitle}</div>' if subtitle else ""
+    st.markdown(
+        f"""
+        <div class="zone-header-wrap">
+            <div class="zone-header-top">
+                <span class="zone-tag">{zone_tag}</span>
+                <span class="zone-title">{title}</span>
+            </div>
+            {sub_html}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_probability_bars(component_name: str, probabilities: Dict[str, float]) -> None:
+    """Memaparkan bar kebarangkalian berkod warna semantik (Hijau=Normal, Oren=Sederhana, Merah=Kritikal)."""
+    rows_html = []
+    for label_text, prob in probabilities.items():
+        # Format kunci daripada inference.py: "<original_label> — <description_ms>"
+        orig_lbl = label_text.split("—")[0].strip().split("-")[0].strip()
+        style = get_semantic_style(component_name, orig_lbl)
+        pct = max(0.0, min(100.0, prob * 100.0))
+        rows_html.append(
+            f"""
+            <div class="prob-row">
+                <div class="prob-row-top">
+                    <span class="prob-label">{label_text}</span>
+                    <span class="prob-pct" style="color: {style['color']};">{pct:.2f}%</span>
+                </div>
+                <div class="prob-track">
+                    <div class="prob-fill" style="width: {pct:.2f}%; background-color: {style['bar']};"></div>
+                </div>
+            </div>
+            """
+        )
+    st.markdown("".join(rows_html), unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
-# Gaya Kad Melengkung Halus (Selaras Tema Asli Streamlit Light/Dark)
+# Gaya Kemas, Bersih & Profesional (Tema Light Konsisten)
 # ---------------------------------------------------------------------------
-is_dark = detect_native_dark_mode()
-
 PLOT_COLORS = {
-    "text": "#E5E7EB" if is_dark else "#1F2937",
-    "grid": "#374151" if is_dark else "#E5E7EB",
-    "pos": "#DC2626" if not is_dark else "#F87171",
-    "neg": "#0F4C81" if not is_dark else "#60A5FA",
-    "global": "#0F4C81" if not is_dark else "#38BDF8",
+    "text": "#1F2937",
+    "grid": "#E5E7EB",
+    "pos": "#DC2626",
+    "neg": "#0F4C81",
+    "global": "#0F4C81",
 }
 
 st.markdown(
@@ -138,55 +188,147 @@ st.markdown(
         padding-bottom: 2.5rem;
         max-width: 1320px;
     }
-    /* Kad asli Streamlit dengan bucu melengkung halus dan garisan nipis semula jadi */
+
+    /* Kepala Sistem Utama — Tegas, Jelas dan Profesional */
+    .system-header {
+        padding: 0.4rem 0 1.0rem 0;
+        border-bottom: 2px solid #0F4C81;
+        margin-bottom: 1.25rem;
+    }
+    .system-kicker {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0F4C81;
+        margin-bottom: 0.25rem;
+    }
+    .system-title {
+        font-size: 1.95rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin: 0;
+    }
+    .system-subtitle {
+        font-size: 0.96rem;
+        color: #475569;
+        margin-top: 0.35rem;
+    }
+
+    /* Kad Asli Streamlit Berbucu Melengkung Halus */
     [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF !important;
         border-radius: 12px !important;
-        border-width: 1px !important;
-        padding: 4px 6px !important;
+        border: 1px solid #E2E8F0 !important;
+        padding: 6px 8px !important;
     }
-    .app-title {
-        font-size: 1.55rem;
+
+    /* Kepala Setiap Zon (Membezakan Tajuk Zon dengan Sub-Tajuk) */
+    .zone-header-wrap {
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.9rem;
+    }
+    .zone-header-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .zone-tag {
+        background-color: #EFF6FF;
+        color: #0F4C81;
+        border: 1px solid #BFDBFE;
+        font-size: 0.74rem;
         font-weight: 700;
-        letter-spacing: -0.015em;
-        margin-bottom: 0.15rem;
-        line-height: 1.3;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 2px 9px;
+        border-radius: 6px;
     }
-    .app-subtitle {
-        font-size: 0.94rem;
-        opacity: 0.72;
-        margin-bottom: 1.0rem;
-    }
-    .card-title {
-        font-size: 0.98rem;
+    .zone-title {
+        font-size: 1.08rem;
         font-weight: 700;
-        margin-bottom: 0.15rem;
+        color: #0F172A;
     }
-    .card-subtitle {
-        font-size: 0.88rem;
-        opacity: 0.72;
-        margin-bottom: 0.75rem;
+    .zone-sub {
+        font-size: 0.89rem;
+        color: #475569;
+        margin-top: 0.32rem;
         line-height: 1.45;
     }
+
+    /* Kad KPI Zon B */
     .kpi-label {
-        font-size: 0.84rem;
-        opacity: 0.72;
+        font-size: 0.80rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748B;
         margin-bottom: 0.25rem;
     }
     .kpi-value {
         font-size: 1.45rem;
-        font-weight: 700;
+        font-weight: 800;
+        color: #0F172A;
         line-height: 1.2;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.22rem;
     }
     .kpi-meta {
-        font-size: 0.84rem;
-        opacity: 0.72;
-    }
-    .disclaimer-note {
         font-size: 0.86rem;
-        opacity: 0.78;
+        color: #475569;
+        line-height: 1.35;
+    }
+    .kpi-status-pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 0.80rem;
+        font-weight: 700;
+        margin-top: 2px;
+    }
+
+    /* Bar Kebarangkalian Berkod Warna Semantik */
+    .prob-row {
+        margin-bottom: 0.72rem;
+    }
+    .prob-row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0.25rem;
+        font-size: 0.90rem;
+    }
+    .prob-label {
+        color: #1E293B;
+        font-weight: 500;
+    }
+    .prob-pct {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+    .prob-track {
+        width: 100%;
+        height: 9px;
+        background-color: #F1F5F9;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .prob-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.25s ease;
+    }
+
+    /* Peringatan Bawah */
+    .disclaimer-note {
+        font-size: 0.87rem;
+        color: #475569;
         padding-top: 0.75rem;
         margin-top: 0.75rem;
+        border-top: 1px solid #E2E8F0;
     }
     </style>
     """,
@@ -195,7 +337,7 @@ st.markdown(
 
 
 def style_matplotlib_axes(fig, ax):
-    """Latar telus supaya graf SHAP menyatu dengan kad asli Light/Dark Streamlit."""
+    """Latar telus supaya graf SHAP menyatu kemas di dalam kad putih."""
     fig.patch.set_alpha(0.0)
     ax.patch.set_alpha(0.0)
     ax.tick_params(colors=PLOT_COLORS["text"], labelsize=8.8)
@@ -206,7 +348,7 @@ def style_matplotlib_axes(fig, ax):
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_color(PLOT_COLORS["grid"])
     ax.spines["bottom"].set_color(PLOT_COLORS["grid"])
-    ax.grid(axis="x", linestyle="--", alpha=0.5, color=PLOT_COLORS["grid"])
+    ax.grid(axis="x", linestyle="--", alpha=0.6, color=PLOT_COLORS["grid"])
     ax.set_axisbelow(True)
 
 
@@ -217,26 +359,30 @@ if "last_error" not in st.session_state:
     st.session_state["last_error"] = None
 
 # ---------------------------------------------------------------------------
-# Kepala Halaman
+# Kepala Sistem Utama
 # ---------------------------------------------------------------------------
 st.markdown(
-    '<div class="app-title">Sistem Sokongan Keputusan Penyelenggaraan Hidraulik</div>'
-    '<div class="app-subtitle">Diagnosis keadaan komponen berasaskan pembelajaran mesin, penerangan SHAP, '
-    'dan pangkalan pengetahuan teknikal. (Tukar tema Light/Dark melalui menu Settings di penjuru kanan atas.)</div>',
+    """
+    <div class="system-header">
+        <div class="system-kicker">Predictive Maintenance Decision Support System</div>
+        <h1 class="system-title">Sistem Sokongan Keputusan Penyelenggaraan Hidraulik</h1>
+        <div class="system-subtitle">Diagnosis keadaan komponen sistem hidraulik berasaskan pembelajaran mesin, penerangan SHAP, dan pangkalan pengetahuan teknikal.</div>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
 # ===========================================================================
-# ZON A: BAR KAWALAN INPUT (ATAS, PADAT, MELINTANG)
+# ZON A: BAR KAWALAN INPUT
 # ===========================================================================
 uci_df = get_cached_uci_features(UCI_FEATURES_PATH)
 label_to_key = {label: key for key, label in COMPONENTS.items()}
 
 with st.container(border=True):
-    st.markdown(
-        '<div class="card-title">Zon A: Input Data &amp; Pilihan Komponen</div>'
-        '<div class="card-subtitle">Pilih komponen sasaran serta rekod kitaran UCI atau muat naik fail CSV 102 ciri statistik.</div>',
-        unsafe_allow_html=True,
+    render_zone_header(
+        "Zon A",
+        "Input Data & Pilihan Komponen",
+        "Pilih komponen sasaran serta rekod kitaran UCI atau muat naik fail CSV 102 ciri statistik.",
     )
 
     c1, c2, c3, c4 = st.columns([1.25, 1.1, 1.25, 0.9], gap="medium", vertical_alignment="bottom")
@@ -381,21 +527,22 @@ with st.container(border=True):
         st.error(st.session_state["last_error"])
 
 # ===========================================================================
-# ZON B: HASIL DIAGNOSIS (4 KAD KPI MELENGKUNG + TABURAN KEBARANGKALIAN)
+# ZON B: HASIL DIAGNOSIS (4 KAD KPI BERKOD WARNA + BAR KEBARANGKALIAN)
 # ===========================================================================
 state = st.session_state["diagnosis_state"]
 
 if state is None:
     with st.container(border=True):
-        st.markdown(
-            '<div class="card-title">Zon B: Hasil Diagnosis</div>'
-            '<div class="card-subtitle">Belum ada diagnosis dijalankan. Pilih komponen dan sumber input di Zon A, kemudian tekan <b>Jalankan Diagnosis</b>.</div>',
-            unsafe_allow_html=True,
+        render_zone_header(
+            "Zon B",
+            "Hasil Diagnosis Komponen",
+            "Belum ada diagnosis dijalankan. Pilih komponen dan sumber input di Zon A, kemudian tekan Jalankan Diagnosis.",
         )
 else:
     diag = state["diagnosis"]
-    sev_label, sev_kind = get_severity_level(diag["component_name"], diag["original_label"])
-    prob_txt = f"{diag['max_probability'] * 100:.2f}%" if diag["max_probability"] is not None else "N/A"
+    sem = get_semantic_style(diag["component_name"], diag["original_label"])
+    prob_val = diag["max_probability"] * 100.0 if diag["max_probability"] is not None else None
+    prob_txt = f"{prob_val:.2f}%" if prob_val is not None else "N/A"
     inf_ms = f"{diag['inference_time_s'] * 1000:.2f} ms"
 
     k1, k2, k3, k4 = st.columns(4, gap="medium")
@@ -411,7 +558,7 @@ else:
         with st.container(border=True):
             st.markdown(
                 f'<div class="kpi-label">Keadaan Diramalkan</div>'
-                f'<div class="kpi-value">Label {diag["original_label"]}</div>'
+                f'<div class="kpi-value" style="color: {sem["color"]};">Label {diag["original_label"]}</div>'
                 f'<div class="kpi-meta">{diag["condition_description_ms"]}</div>',
                 unsafe_allow_html=True,
             )
@@ -419,8 +566,8 @@ else:
         with st.container(border=True):
             st.markdown(
                 f'<div class="kpi-label">Keyakinan Ramalan</div>'
-                f'<div class="kpi-value">{prob_txt}</div>'
-                f'<div class="kpi-meta">Tahap: {sev_label}</div>',
+                f'<div class="kpi-value" style="color: {sem["color"]};">{prob_txt}</div>'
+                f'<span class="kpi-status-pill" style="color: {sem["color"]}; background-color: {sem["bg"]}; border: 1px solid {sem["border"]};">{sem["status_text"]}</span>',
                 unsafe_allow_html=True,
             )
     with k4:
@@ -433,53 +580,34 @@ else:
             )
 
     with st.container(border=True):
-        st.markdown(
-            '<div class="card-title">Zon B: Taburan Kebarangkalian Kelas &amp; Bacaan Sensor Utama</div>',
-            unsafe_allow_html=True,
+        render_zone_header(
+            "Zon B",
+            "Taburan Kebarangkalian Kelas & Ringkasan Bacaan Sensor",
+            "Hijau menandakan keadaan normal/optimum, oren menandakan kemerosotan awal, dan merah menandakan kerosakan serius.",
         )
         b_left, b_right = st.columns([1.35, 1.0], gap="large")
         with b_left:
             if diag["probabilities"]:
-                prob_df = pd.DataFrame(
-                    [
-                        {"Kelas Keadaan": k, "Kebarangkalian (%)": round(v * 100, 2)}
-                        for k, v in diag["probabilities"].items()
-                    ]
-                )
-                st.dataframe(
-                    prob_df,
-                    use_container_width=True,
-                    hide_index=True,
-                    column_config={
-                        "Kebarangkalian (%)": st.column_config.ProgressColumn(
-                            "Kebarangkalian (%)",
-                            format="%.2f%%",
-                            min_value=0,
-                            max_value=100,
-                        )
-                    },
-                )
+                render_probability_bars(diag["component_name"], diag["probabilities"])
         with b_right:
             if state.get("sensor_snapshot") is not None and not state["sensor_snapshot"].empty:
                 st.dataframe(state["sensor_snapshot"], use_container_width=True, hide_index=True)
 
 # ===========================================================================
-# ZON C (SHAP SETEMPAT) & ZON D (SHAP GLOBAL) — 2 KAD GRAF BERSEBELAHAN
+# ZON C (SHAP SETEMPAT) & ZON D (SHAP GLOBAL)
 # ===========================================================================
 col_c, col_d = st.columns(2, gap="medium")
 
 with col_c:
     with st.container(border=True):
-        st.markdown(
-            '<div class="card-title">Zon C: Penerangan SHAP Setempat (Rekod Ini Sahaja)</div>',
-            unsafe_allow_html=True,
-        )
         if state is None:
-            st.markdown(
-                '<div class="card-subtitle">Menerangkan sebab model memilih kelas keadaan bagi satu rekod kitaran semasa selepas diagnosis dijalankan.</div>',
-                unsafe_allow_html=True,
+            render_zone_header(
+                "Zon C",
+                "Penerangan SHAP Setempat (Rekod Ini Sahaja)",
+                "Menerangkan sebab model memilih kelas keadaan bagi satu rekod kitaran semasa selepas diagnosis dijalankan.",
             )
         elif state["local_shap_error"] or state["local_shap"] is None:
+            render_zone_header("Zon C", "Penerangan SHAP Setempat (Rekod Ini Sahaja)")
             st.warning(
                 f"Amaran: {state['local_shap_error']} "
                 "(Hasil diagnosis di Zon B tetap dikekalkan.)"
@@ -487,13 +615,15 @@ with col_c:
         else:
             lshap = state["local_shap"]
             diag = state["diagnosis"]
+            render_zone_header(
+                "Zon C",
+                "Penerangan SHAP Setempat (Rekod Ini Sahaja)",
+                f"Mengapa model meramalkan {diag['condition_description_ms']} bagi rekod ini?",
+            )
+
             top_df = lshap["top_contributions"].iloc[::-1].copy()
             y_labels = [format_chart_label(c) for c in top_df["Ciri"]]
 
-            st.markdown(
-                f'<div class="card-subtitle"><b>Mengapa model meramalkan {diag["condition_description_ms"]} bagi rekod ini?</b></div>',
-                unsafe_allow_html=True,
-            )
             st.write(build_local_shap_summary_ms(lshap["top_contributions"], diag["condition_description_ms"]))
 
             fig, ax = plt.subplots(figsize=(6.5, 3.8))
@@ -513,27 +643,27 @@ with col_c:
 
 with col_d:
     with st.container(border=True):
-        st.markdown(
-            '<div class="card-title">Zon D: Penerangan SHAP Global (Keseluruhan Model)</div>',
-            unsafe_allow_html=True,
-        )
         if state is None:
-            st.markdown(
-                '<div class="card-subtitle">Memaparkan sensor yang paling kerap menjadi rujukan utama model merentas semua kitaran latihan.</div>',
-                unsafe_allow_html=True,
+            render_zone_header(
+                "Zon D",
+                "Penerangan SHAP Global (Keseluruhan Model)",
+                "Memaparkan sensor yang paling kerap menjadi rujukan utama model merentas semua kitaran latihan.",
             )
         elif state["global_shap_error"] or state["global_shap"] is None:
+            render_zone_header("Zon D", "Penerangan SHAP Global (Keseluruhan Model)")
             st.warning(state["global_shap_error"] or "Ringkasan SHAP global tidak tersedia.")
         else:
             gshap = state["global_shap"]
             diag = state["diagnosis"]
+            render_zone_header(
+                "Zon D",
+                "Penerangan SHAP Global (Keseluruhan Model)",
+                f"Sensor manakah yang paling mempengaruhi model {diag['component_display_ms']} secara keseluruhan?",
+            )
+
             g_df = gshap["summary_df"].head(10).iloc[::-1].copy()
             y_labels_g = [format_chart_label(c) for c in g_df["feature"]]
 
-            st.markdown(
-                f'<div class="card-subtitle"><b>Sensor manakah yang paling mempengaruhi model {diag["component_display_ms"]} secara keseluruhan?</b></div>',
-                unsafe_allow_html=True,
-            )
             st.write(build_global_shap_summary_ms(gshap["summary_df"], diag["component_display_ms"]))
 
             fig, ax = plt.subplots(figsize=(6.5, 3.8))
@@ -551,18 +681,16 @@ with col_d:
             )
 
 # ===========================================================================
-# ZON E: CADANGAN TINDAKAN PENYELENGGARAAN (KAD PENUH)
+# ZON E: CADANGAN TINDAKAN PENYELENGGARAAN
 # ===========================================================================
 with st.container(border=True):
-    st.markdown(
-        '<div class="card-title">Zon E: Cadangan Tindakan Penyelenggaraan (Pangkalan Pengetahuan)</div>',
-        unsafe_allow_html=True,
+    render_zone_header(
+        "Zon E",
+        "Cadangan Tindakan Penyelenggaraan (Pangkalan Pengetahuan)",
+        "Panduan pemeriksaan awal, sumber teknikal rasmi, dan batasan penggunaan daripada rules_kb.json.",
     )
     if state is None:
-        st.markdown(
-            '<div class="card-subtitle">Cadangan pemeriksaan awal, rujukan teknikal rasmi, dan batasan penggunaan daripada <code>rules_kb.json</code> akan dipaparkan di sini.</div>',
-            unsafe_allow_html=True,
-        )
+        st.caption("Jalankan diagnosis di Zon A untuk melihat cadangan tindakan yang sepadan dengan keadaan komponen.")
     else:
         kb_res = state["kb_result"]
         status = kb_res["status"]
