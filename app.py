@@ -7,6 +7,7 @@ Komponen Sistem Hidraulik Menggunakan Pembelajaran Mesin dan XAI (SHAP).
 from __future__ import annotations
 
 import os
+import re
 from typing import Any, Dict, Optional
 
 import matplotlib.pyplot as plt
@@ -651,8 +652,16 @@ with col_c:
             top_df = lshap["top_contributions"].iloc[::-1].copy()
             y_labels = [format_chart_label(c) for c in top_df["Ciri"]]
 
+            def _md_inline_to_html(txt: str) -> str:
+                txt = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", txt)
+                txt = re.sub(r"`([^`]+)`", r"<code>\1</code>", txt)
+                return txt
+
+            local_html = _md_inline_to_html(
+                build_local_shap_summary_ms(lshap["top_contributions"], diag["condition_description_ms"])
+            )
             st.markdown(
-                f'<div class="shap-summary-box">{build_local_shap_summary_ms(lshap["top_contributions"], diag["condition_description_ms"])}</div>',
+                f'<div class="shap-summary-box">{local_html}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -695,8 +704,16 @@ with col_d:
             g_df = gshap["summary_df"].head(10).iloc[::-1].copy()
             y_labels_g = [format_chart_label(c) for c in g_df["feature"]]
 
+            def _md_inline_to_html_g(txt: str) -> str:
+                txt = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", txt)
+                txt = re.sub(r"`([^`]+)`", r"<code>\1</code>", txt)
+                return txt
+
+            global_html = _md_inline_to_html_g(
+                build_global_shap_summary_ms(gshap["summary_df"], diag["component_display_ms"])
+            )
             st.markdown(
-                f'<div class="shap-summary-box">{build_global_shap_summary_ms(gshap["summary_df"], diag["component_display_ms"])}</div>',
+                f'<div class="shap-summary-box">{global_html}</div>',
                 unsafe_allow_html=True,
             )
 
