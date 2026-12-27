@@ -215,12 +215,35 @@ st.markdown(
         margin-top: 0.35rem;
     }
 
-    /* Kad Asli Streamlit Berbucu Melengkung Halus */
+    /* Kad Asli Streamlit Berbucu Melengkung Halus + Bayang Timbul */
     [data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF !important;
         border-radius: 12px !important;
         border: 1px solid #E2E8F0 !important;
         padding: 6px 8px !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 8px 20px -6px rgba(15, 23, 42, 0.07) !important;
+        transition: box-shadow 0.2s ease;
+        height: 100%;
+    }
+    [data-testid="stHorizontalBlock"] {
+        align-items: stretch !important;
+    }
+    [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] > div > [data-testid="stVerticalBlock"] {
+        height: 100%;
+    }
+    .shap-summary-box {
+        min-height: 78px;
+        font-size: 0.92rem;
+        line-height: 1.52;
+        color: #1E293B;
+        margin-bottom: 0.5rem;
+    }
+    .shap-caption-box {
+        min-height: 40px;
+        font-size: 0.83rem;
+        color: #64748B;
+        line-height: 1.42;
+        margin-top: 0.35rem;
     }
 
     /* Kepala Setiap Zon (Membezakan Tajuk Zon dengan Sub-Tajuk) */
@@ -628,7 +651,10 @@ with col_c:
             top_df = lshap["top_contributions"].iloc[::-1].copy()
             y_labels = [format_chart_label(c) for c in top_df["Ciri"]]
 
-            st.write(build_local_shap_summary_ms(lshap["top_contributions"], diag["condition_description_ms"]))
+            st.markdown(
+                f'<div class="shap-summary-box">{build_local_shap_summary_ms(lshap["top_contributions"], diag["condition_description_ms"])}</div>',
+                unsafe_allow_html=True,
+            )
 
             fig, ax = plt.subplots(figsize=(6.5, 3.8))
             style_matplotlib_axes(fig, ax)
@@ -640,9 +666,10 @@ with col_c:
             st.pyplot(fig, use_container_width=True)
             plt.close(fig)
 
-            st.caption(
-                f"Bar merah meningkatkan skor ke arah kelas diramalkan; bar biru menolaknya. "
-                f"Penerang: {lshap['explainer_type']} | Masa penjanaan SHAP: {lshap['shap_time_s'] * 1000:.2f} ms."
+            st.markdown(
+                f'<div class="shap-caption-box">Bar merah meningkatkan skor ke arah kelas diramalkan; bar biru menolaknya. '
+                f'Penerang: {lshap["explainer_type"]} | Masa penjanaan SHAP: {lshap["shap_time_s"] * 1000:.2f} ms.</div>',
+                unsafe_allow_html=True,
             )
 
 with col_d:
@@ -668,7 +695,10 @@ with col_d:
             g_df = gshap["summary_df"].head(10).iloc[::-1].copy()
             y_labels_g = [format_chart_label(c) for c in g_df["feature"]]
 
-            st.write(build_global_shap_summary_ms(gshap["summary_df"], diag["component_display_ms"]))
+            st.markdown(
+                f'<div class="shap-summary-box">{build_global_shap_summary_ms(gshap["summary_df"], diag["component_display_ms"])}</div>',
+                unsafe_allow_html=True,
+            )
 
             fig, ax = plt.subplots(figsize=(6.5, 3.8))
             style_matplotlib_axes(fig, ax)
@@ -678,10 +708,11 @@ with col_d:
             st.pyplot(fig, use_container_width=True)
             plt.close(fig)
 
-            st.caption(
-                f"Dijana daripada {gshap.get('sample_size', 'N/A')} sampel set latihan "
-                f"({gshap.get('selected_algorithm', '')}). Nilai SHAP menerangkan sumbangan ciri kepada model, "
-                "bukan bukti punca kerosakan fizikal."
+            st.markdown(
+                f'<div class="shap-caption-box">Dijana daripada {gshap.get("sample_size", "N/A")} sampel set latihan '
+                f'({gshap.get("selected_algorithm", "")}). Nilai SHAP menerangkan sumbangan ciri kepada model, '
+                'bukan bukti punca kerosakan fizikal.</div>',
+                unsafe_allow_html=True,
             )
 
 # ===========================================================================
