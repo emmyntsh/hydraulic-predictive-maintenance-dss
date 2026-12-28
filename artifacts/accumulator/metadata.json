@@ -3,12 +3,10 @@
   "component_display_ms": "Akumulator",
   "selected_algorithm": "Random Forest",
   "best_hyperparameters": {
-    "n_estimators": 100,
-    "max_depth": 15,
-    "min_samples_leaf": 1,
     "class_weight": null,
-    "random_state": 42,
-    "n_jobs": -1
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "n_estimators": 100
   },
   "requires_scaling": false,
   "feature_order": [
@@ -123,7 +121,7 @@
     },
     "1": {
       "original_label": 100,
-      "description_ms": "Tekanan berkurang"
+      "description_ms": "Tekanan berkurang dengan teruk"
     },
     "2": {
       "original_label": 115,
@@ -140,21 +138,24 @@
     "background_sample_size": 200
   },
   "validation_metrics": {
-    "train_time_s": 0.91,
-    "inference_ms": 35.8667,
-    "Macro_F1": 0.98,
-    "Accuracy": 0.9819,
-    "Balanced_Accuracy": 0.9834,
-    "Macro_Precision": 0.977,
-    "Macro_Recall": 0.9834
+    "train_time_s": 2.0913,
+    "inference_ms": 9.1651,
+    "Macro_F1": 0.7897,
+    "Accuracy": 0.7855,
+    "Balanced_Accuracy": 0.8039,
+    "Macro_Precision": 0.7949,
+    "Macro_Recall": 0.8039
   },
   "test_metrics": {
-    "Macro_F1": 0.9735,
-    "Accuracy": 0.9789,
-    "Balanced_Accuracy": 0.9729,
-    "Macro_Precision": 0.9743,
-    "Macro_Recall": 0.9729,
-    "inference_ms": 35.8166
+    "Macro_F1": 0.7897,
+    "Accuracy": 0.7855,
+    "Balanced_Accuracy": 0.8039,
+    "Macro_Precision": 0.7949,
+    "Macro_Recall": 0.8039,
+    "Fold_F1_Mean": 0.7935,
+    "Fold_F1_Std": 0.1342,
+    "CV_Tuning_Macro_F1": 0.7993,
+    "inference_ms": 9.1651
   },
   "environment": {
     "python_version": "3.13.18",

@@ -3,12 +3,10 @@
   "component_display_ms": "Pam",
   "selected_algorithm": "Random Forest",
   "best_hyperparameters": {
-    "n_estimators": 100,
+    "class_weight": null,
     "max_depth": 15,
-    "min_samples_leaf": 1,
-    "class_weight": "balanced",
-    "random_state": 42,
-    "n_jobs": -1
+    "min_samples_leaf": 2,
+    "n_estimators": 100
   },
   "requires_scaling": false,
   "feature_order": [
@@ -136,21 +134,24 @@
     "background_sample_size": 200
   },
   "validation_metrics": {
-    "train_time_s": 0.5807,
-    "inference_ms": 35.7154,
-    "Macro_F1": 0.9955,
-    "Accuracy": 0.997,
-    "Balanced_Accuracy": 0.9955,
-    "Macro_Precision": 0.9956,
-    "Macro_Recall": 0.9955
+    "train_time_s": 0.8357,
+    "inference_ms": 7.7706,
+    "Macro_F1": 0.9869,
+    "Accuracy": 0.9909,
+    "Balanced_Accuracy": 0.9873,
+    "Macro_Precision": 0.9866,
+    "Macro_Recall": 0.9873
   },
   "test_metrics": {
-    "Macro_F1": 0.991,
-    "Accuracy": 0.994,
-    "Balanced_Accuracy": 0.991,
-    "Macro_Precision": 0.9912,
-    "Macro_Recall": 0.991,
-    "inference_ms": 35.3808
+    "Macro_F1": 0.9869,
+    "Accuracy": 0.9909,
+    "Balanced_Accuracy": 0.9873,
+    "Macro_Precision": 0.9866,
+    "Macro_Recall": 0.9873,
+    "Fold_F1_Mean": 0.9872,
+    "Fold_F1_Std": 0.0121,
+    "CV_Tuning_Macro_F1": 0.9913,
+    "inference_ms": 7.7706
   },
   "environment": {
     "python_version": "3.13.18",

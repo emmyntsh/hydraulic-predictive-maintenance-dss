@@ -105,7 +105,7 @@
       "rule_id": "KB-ACC-01",
       "component_name": "accumulator",
       "original_label": 100,
-      "condition_description": "Tekanan akumulator berkurang secara ketara (100 bar)",
+      "condition_description": "Tekanan akumulator berkurang dengan teruk (100 bar)",
       "recommended_action": "Jadualkan pemeriksaan tekanan pracas gas akumulator dalam masa terdekat: (1) sahkan bacaan tekanan pracas gas nitrogen, (2) periksa injap pengisian gas dan sambungan pengedap bagi kebocoran perlahan, dan (3) pantau kestabilan tekanan litar (PS1–PS6) semasa perubahan beban.",
       "technical_source": "ISO 4413:2010 (Hydraulic fluid power — Gas-loaded accumulators); Helwig, Pignanelli & Schütze (2015).",
       "limitations": "Cadangan ini bersifat sokongan keputusan awal dan tidak mengambil kira variasi suhu ambien sebenar yang boleh mempengaruhi tekanan gas akumulator di lapangan."

@@ -590,7 +590,7 @@ else:
         with st.container(border=True):
             st.markdown(
                 f'<div class="kpi-card-inner">'
-                f'<div class="kpi-label">Keyakinan Ramalan</div>'
+                f'<div class="kpi-label">Kebarangkalian Kelas Diramalkan</div>'
                 f'<div class="kpi-value" style="color: {sem["color"]};">{prob_txt}</div>'
                 f'<div class="kpi-meta" style="color: {sem["color"]}; font-weight: 600;">{sem["status_text"]}</div>'
                 f'</div>',
